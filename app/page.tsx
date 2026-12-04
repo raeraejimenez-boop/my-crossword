@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import Crossword, { CrosswordImperative } from '@jaredreisinger/react-crossword';
 
 const puzzleData = {
@@ -312,17 +312,62 @@ const puzzleData = {
 
 export default function CrosswordPage() {
   const crosswordRef = useRef<CrosswordImperative>(null);
-  const [solvedMessage, setSolvedMessage] = useState<string | null>(null);
+  const [solvedClues, setSolvedClues] = useState<Record<string, boolean>>({});
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  const totalClues = useMemo(
+    () => Object.keys(puzzleData.across).length + Object.keys(puzzleData.down).length,
+    []
+  );
+
+  const solvedCount = useMemo(
+    () => Object.values(solvedClues).filter(Boolean).length,
+    [solvedClues]
+  );
+
+  const handleAnswerCorrect = (
+    direction: string,
+    clueNumber: string,
+    isCorrect: boolean
+  ) => {
+    const key = `${direction}-${clueNumber}`;
+    setSolvedClues((prev) => ({
+      ...prev,
+      [key]: isCorrect,
+    }));
+  };
 
   const handleCrosswordCorrect = (isCorrect: boolean) => {
+    setIsCompleted(isCorrect);
     if (isCorrect) {
-      setSolvedMessage('Puzzle complete! Every clue solved.');
+      setStatusMessage('Puzzle complete! Every clue solved.');
     }
+  };
+
+  const handleCheckProgress = () => {
+    if (isCompleted || solvedCount === totalClues) {
+      setStatusMessage(`Puzzle complete! All ${totalClues} clues solved.`);
+      return;
+    }
+
+    if (solvedCount === 0) {
+      setStatusMessage(
+        `0 of ${totalClues} clues solved yet—keep filling in the grid!`
+      );
+      return;
+    }
+
+    setStatusMessage(
+      `Nice progress: ${solvedCount} of ${totalClues} clues solved so far.`
+    );
   };
 
   const handleReset = () => {
     crosswordRef.current?.reset();
-    setSolvedMessage(null);
+    setSolvedClues({});
+    setIsCompleted(false);
+    setStatusMessage(null);
   };
 
   return (
@@ -332,36 +377,68 @@ export default function CrosswordPage() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '1.5rem',
+          marginBottom: '1rem',
           gap: '1rem',
           flexWrap: 'wrap',
         }}
       >
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 700, margin: 0 }}>
-          Custom Crossword
-        </h1>
-        <button
-          type="button"
-          onClick={handleReset}
-          style={{
-            padding: '0.5rem 1rem',
-            borderRadius: '6px',
-            border: '1px solid #d1d5db',
-            cursor: 'pointer',
-          }}
-        >
-          Reset Grid
-        </button>
+        <div>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, margin: 0 }}>
+            Custom Crossword
+          </h1>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.95rem', opacity: 0.85 }}>
+            Clues solved: <strong>{solvedCount}</strong> / {totalClues}
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={handleCheckProgress}
+            style={{
+              padding: '0.5rem 1rem',
+              borderRadius: '6px',
+              border: '1px solid #d1d5db',
+              cursor: 'pointer',
+            }}
+          >
+            Check Progress
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            style={{
+              padding: '0.5rem 1rem',
+              borderRadius: '6px',
+              border: '1px solid #d1d5db',
+              cursor: 'pointer',
+            }}
+          >
+            Reset Grid
+          </button>
+        </div>
       </div>
 
-      {solvedMessage && (
-        <p style={{ marginBottom: '1rem', fontWeight: 600 }}>{solvedMessage}</p>
+      {statusMessage && (
+        <div
+          role="status"
+          style={{
+            marginBottom: '1rem',
+            padding: '0.75rem 1rem',
+            borderRadius: '8px',
+            border: '1px solid #d1d5db',
+            fontWeight: 600,
+          }}
+        >
+          {statusMessage}
+        </div>
       )}
 
       <Crossword
         ref={crosswordRef}
         data={puzzleData}
-        onCrosswordCorrect={(isCorrect: boolean) => handleCrosswordCorrect(isCorrect)}
+        onAnswerCorrect={handleAnswerCorrect}
+        onCrosswordCorrect={handleCrosswordCorrect}
       />
     </main>
   );
