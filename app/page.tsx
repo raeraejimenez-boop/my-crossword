@@ -1,72 +1,368 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Crossword, { CrosswordImperative } from '@jaredreisinger/react-crossword';
 
 const puzzleData = {
   across: {
     1: {
-      clue: 'Cloud platform hosting this puzzle',
-      answer: 'VERCEL',
+      clue: 'The only English football club that has won UWCL',
+      answer: 'ARSENAL',
       row: 0,
       col: 0,
     },
-    4: {
-      clue: 'Popular React framework',
-      answer: 'NEXT',
-      row: 2,
+    3: {
+      clue: 'Quranic entity made of smokeless fire',
+      answer: 'DJINN',
+      row: 0,
+      col: 8,
+    },
+    5: {
+      clue: '______ Smalls',
+      answer: 'BIGGIE',
+      row: 0,
+      col: 15,
+    },
+    8: {
+      clue: 'Role for Alec Guinness and Ewan McGregor',
+      answer: 'OBIWAN',
+      row: 3,
+      col: 0,
+    },
+    10: {
+      clue: 'Trojan War hero, or a four-time European Cup football club',
+      answer: 'AJAX',
+      row: 3,
+      col: 18,
+    },
+    11: {
+      clue: 'Crime and Punishment author',
+      answer: 'DOSTOEVSKY',
+      row: 4,
+      col: 8,
+    },
+    14: {
+      clue: 'First law of motion formulator',
+      answer: 'NEWTON',
+      row: 5,
       col: 1,
+    },
+    16: {
+      clue: 'Suffix for "sail" or "act"',
+      answer: 'OR',
+      row: 5,
+      col: 8,
+    },
+    19: {
+      clue: 'Disney character voiced by James Earl Jones and Aaron Pierre',
+      answer: 'MUFASA',
+      row: 6,
+      col: 13,
+    },
+    21: {
+      clue: 'Hiligaynon folk song that Dr. Trinity Santos sang in The Pitt',
+      answer: 'ILIILI',
+      row: 9,
+      col: 0,
+    },
+    23: {
+      clue: 'Wimbledon Winner 2026',
+      answer: 'NOSKOVA',
+      row: 9,
+      col: 14,
+    },
+    25: {
+      clue: "NASA's successor to the Apollo program",
+      answer: 'ARTEMIS',
+      row: 10,
+      col: 7,
+    },
+    26: {
+      clue: "Philippines women's national football team captain",
+      answer: 'HALILONG',
+      row: 12,
+      col: 0,
+    },
+    28: {
+      clue: 'Also known as Watan al-Jazāʾir',
+      answer: 'ALGERIA',
+      row: 12,
+      col: 10,
+    },
+    31: {
+      clue: 'Anfield football club nickname',
+      answer: 'REDS',
+      row: 15,
+      col: 18,
+    },
+    34: {
+      clue: 'La Reina',
+      answer: 'ALEXIAPUTELLAS',
+      row: 16,
+      col: 3,
+    },
+    37: {
+      clue: "Roman sun god, or Peru's currency after the #22 down",
+      answer: 'SOL',
+      row: 17,
+      col: 17,
+    },
+    41: {
+      clue: 'Body of Christ, Latin',
+      answer: 'HOSTIA',
+      row: 19,
+      col: 0,
+    },
+    42: {
+      clue: 'A grandchild or an elder in Filipino; also an island off Negros Oriental famous for sea turtles',
+      answer: 'APO',
+      row: 19,
+      col: 8,
+    },
+    43: {
+      clue: 'Character occupation in Atmosphere by Taylor Jenkins Reid',
+      answer: 'ASTRONAUT',
+      row: 19,
+      col: 13,
+    },
+    45: {
+      clue: "Archaic past tense of 'leap'",
+      answer: 'LEPT',
+      row: 21,
+      col: 0,
+    },
+    46: {
+      clue: 'Silence of the Lambs villain',
+      answer: 'HANNIBAL',
+      row: 21,
+      col: 6,
+    },
+    48: {
+      clue: 'Venerate deeply or a Boston silversmith',
+      answer: 'REVERE',
+      row: 21,
+      col: 15,
+    },
+    49: {
+      clue: "Highest international goal scorer in women's football",
+      answer: 'SINCLAIR',
+      row: 23,
+      col: 0,
+    },
+    50: {
+      clue: 'Other name for Montenegro',
+      answer: 'CRNAGORA',
+      row: 23,
+      col: 12,
     },
   },
   down: {
     2: {
-      clue: 'Copy a repository to your machine',
-      answer: 'CLONE',
+      clue: 'Patch Adams, movie actor',
+      answer: 'ROBINWILLIAMS',
       row: 0,
-      col: 3,
+      col: 1,
     },
-    3: {
-      clue: 'A flaw in computer code',
-      answer: 'BUG',
-      row: 1,
+    4: {
+      clue: "I'm just a girl standing in front of a boy, asking him to love her.",
+      answer: 'NOTTINGHILL',
+      row: 0,
+      col: 11,
+    },
+    6: {
+      clue: 'Color, but also Baird of "The Ballad of Songbirds and Snakes"',
+      answer: 'GRAY',
+      row: 0,
+      col: 18,
+    },
+    7: {
+      clue: 'Currency of Bulgaria',
+      answer: 'LEV',
+      row: 2,
+      col: 15,
+    },
+    9: {
+      clue: 'Much ___ About Nothing',
+      answer: 'ADO',
+      row: 3,
+      col: 8,
+    },
+    12: {
+      clue: 'A Clockwork _____',
+      answer: 'ORANGE',
+      row: 4,
+      col: 10,
+    },
+    13: {
+      clue: "Freddy Krueger's street",
+      answer: 'ELM',
+      row: 4,
+      col: 14,
+    },
+    15: {
+      clue: 'Prepare the ground',
+      answer: 'TILL',
+      row: 5,
+      col: 4,
+    },
+    17: {
+      clue: 'Last name of the original Miss Saigon star and a prominent opposition of #20 down',
+      answer: 'SALONGA',
+      row: 5,
+      col: 21,
+    },
+    18: {
+      clue: "'You shall not pass!' foe in 'The Fellowship of the Ring'",
+      answer: 'BALROG',
+      row: 6,
+      col: 7,
+    },
+    20: {
+      clue: 'New Society architect for short, dictator',
+      answer: 'MARCOSSR',
+      row: 7,
+      col: 22,
+    },
+    22: {
+      clue: "Deity worshiped at Cusco's Coricancha temple; currency",
+      answer: 'INTI',
+      row: 9,
+      col: 4,
+    },
+    24: {
+      clue: 'Tragic king of Thebes; a complex',
+      answer: 'OEDIPUS',
+      row: 9,
+      col: 16,
+    },
+    27: {
+      clue: 'Rock-type snake Pokemon',
+      answer: 'ONIX',
+      row: 12,
       col: 5,
+    },
+    29: {
+      clue: 'British nobleman ranking below a marquis',
+      answer: 'EARL',
+      row: 12,
+      col: 14,
+    },
+    30: {
+      clue: '1963 Bell System rollout; also 68th Grammy Album of the Year',
+      answer: 'DTMF',
+      row: 14,
+      col: 10,
+    },
+    32: {
+      clue: 'English top flight football league',
+      answer: 'EPL',
+      row: 15,
+      col: 20,
+    },
+    33: {
+      clue: 'Last Czar of Russia',
+      answer: 'NICHOLAS',
+      row: 16,
+      col: 0,
+    },
+    35: {
+      clue: 'Bob Fosse Broadway Musical',
+      answer: 'PIPPIN',
+      row: 16,
+      col: 8,
+    },
+    36: {
+      clue: "Sobriquet adopted by Luiz Inácio da Silva in 1982 (meaning 'squid' in Portuguese)",
+      answer: 'LULA',
+      row: 16,
+      col: 13,
+    },
+    38: {
+      clue: 'Serena Williams won this six times',
+      answer: 'USOPEN',
+      row: 17,
+      col: 2,
+    },
+    39: {
+      clue: "Composer of the 'Mass in B Minor' and 'Toccata and Fugue in D Minor'",
+      answer: 'BACH',
+      row: 17,
+      col: 6,
+    },
+    40: {
+      clue: 'And the rest, for short',
+      answer: 'ETC',
+      row: 18,
+      col: 22,
+    },
+    44: {
+      clue: 'Earth in Latin',
+      answer: 'TERRA',
+      row: 19,
+      col: 15,
+    },
+    47: {
+      clue: 'Also Tyrion Lannister',
+      answer: 'IMP',
+      row: 21,
+      col: 10,
     },
   },
 };
 
-export default function Home() {
+export default function CrosswordPage() {
   const crosswordRef = useRef<CrosswordImperative>(null);
+  const [solvedMessage, setSolvedMessage] = useState<string | null>(null);
+
+  const handleCrosswordCorrect = (isCorrect: boolean) => {
+    if (isCorrect) {
+      setSolvedMessage('Puzzle complete! Every clue solved.');
+    }
+  };
+
+  const handleReset = () => {
+    crosswordRef.current?.reset();
+    setSolvedMessage(null);
+  };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-gray-100 text-gray-900">
-      <h1 className="text-3xl font-bold mb-6">My Custom Crossword</h1>
-
-      <div className="w-full max-w-2xl bg-white p-6 rounded-xl shadow-md">
-        <Crossword
-          ref={crosswordRef}
-          data={puzzleData}
-          onCrosswordCorrect={(isCorrect: boolean) => {
-            if (isCorrect) {
-              alert('You solved the puzzle!');
-            }
+    <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '1.5rem',
+          gap: '1rem',
+          flexWrap: 'wrap',
+        }}
+      >
+        <h1 style={{ fontSize: '1.75rem', fontWeight: 700, margin: 0 }}>
+          Custom Crossword
+        </h1>
+        <button
+          type="button"
+          onClick={handleReset}
+          style={{
+            padding: '0.5rem 1rem',
+            borderRadius: '6px',
+            border: '1px solid #d1d5db',
+            cursor: 'pointer',
           }}
-        />
+        >
+          Reset Grid
+        </button>
       </div>
 
-      <div className="mt-6 flex gap-4">
-        <button
-          onClick={() => crosswordRef.current?.fillAllAnswers()}
-          className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 font-medium text-sm"
-        >
-          Reveal Answers
-        </button>
-        <button
-          onClick={() => crosswordRef.current?.reset()}
-          className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800 font-medium text-sm"
-        >
-          Clear Grid
-        </button>
-      </div>
+      {solvedMessage && (
+        <p style={{ marginBottom: '1rem', fontWeight: 600 }}>{solvedMessage}</p>
+      )}
+
+      <Crossword
+        ref={crosswordRef}
+        data={puzzleData}
+        onCrosswordCorrect={(isCorrect: boolean) => handleCrosswordCorrect(isCorrect)}
+      />
     </main>
   );
 }
