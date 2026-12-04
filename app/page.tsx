@@ -32,8 +32,8 @@ const puzzleData = {
     10: {
       clue: 'Trojan War hero, or a four-time European Cup football club',
       answer: 'AJAX',
-      row: 3,
-      col: 18,
+      row: 2,
+      col: 16,
     },
     11: {
       clue: 'Crime and Punishment author',
@@ -173,7 +173,7 @@ const puzzleData = {
       clue: 'Color, but also Baird of "The Ballad of Songbirds and Snakes"',
       answer: 'GRAY',
       row: 0,
-      col: 18,
+      col: 16,
     },
     7: {
       clue: 'Currency of Bulgaria',
