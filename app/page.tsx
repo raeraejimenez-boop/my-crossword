@@ -80,7 +80,7 @@ const puzzleData = {
     26: {
       clue: "Philippines women's national football team captain",
       answer: 'HALILONG',
-      row: 12,
+      row: 10,
       col: 0,
     },
     28: {
