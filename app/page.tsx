@@ -45,7 +45,7 @@ export default function Home() {
         <Crossword
           ref={crosswordRef}
           data={puzzleData}
-          onCrosswordCorrect={(isCorrect) => {
+          onCrosswordCorrect={(isCorrect: boolean) => {
             if (isCorrect) {
               alert('You solved the puzzle!');
             }
